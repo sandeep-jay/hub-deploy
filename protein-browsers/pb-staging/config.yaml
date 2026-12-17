@@ -1,0 +1,4 @@
+httpRoute:
+  hostnames:
+    - protein-browser.staging.biojupyter.minrk.net
+config:

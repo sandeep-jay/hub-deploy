@@ -1,0 +1,5 @@
+apiVersion: v2
+description: CxT Protein Browser
+name: protein-browser
+version: "0.0.0"
+kubeVersion: ">= 1.32.0-0"
