@@ -9,7 +9,6 @@ spec:
   replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-    matchLabels:
       app.kubernetes.io/component: protein-browser
       {{- include "pb.matchLabels" . | nindent 6 }}
   template:
@@ -38,7 +37,7 @@ spec:
           {{- with .Values.command }}
           command:
             {{- range . }}
-            - {{ tpl . $ }}
+            - {{ tpl . $ | quote }}
             {{- end }}
           {{- end }}
           volumeMounts:

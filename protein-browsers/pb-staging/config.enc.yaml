@@ -1,3 +1,8 @@
+config:
+  app:
+    secret_key: ENC[AES256_GCM,data:GsMsEXWTJaMB1UtV7aGhEYXM+CgGxGIxS+wMUFEJSxBs5SFIRDUrI4LwtyS3KrynGByxgQds/ZHMFyi29ItDOg==,iv:0xXrL37siO3AKsd64ZL8pQD+CJPLSqJzKZifnVOO6CM=,tag:zLkhr19YsTg84X7Xx8XxWQ==,type:str]
+  database:
+    password: ENC[AES256_GCM,data:urCghN/xYpBUmS2Hf4vBFr4n5bQNvSF1TovnGPV2YPZc,iv:0oUMN5wOcPCYaftujLteyedLhJZ2DV4EqCGKSdaHm+I=,tag:CcDAQR5Eo9xoZ06G/XasXQ==,type:str]
 postgres:
   password: ENC[AES256_GCM,data:vmIdKWyxJMZdLJ+yMRI+jRnnsUS5ExZ4FHXLlgRzRoU3,iv:r3TTRqybcDQzlItRlLkEXWB4ibb8Ckb9SFQI4hEN5BU=,tag:JE3O/2396da1m4JDqEqcVw==,type:str]
 sops:
@@ -5,7 +10,7 @@ sops:
     - created_at: "2026-12-16T21:39:48Z"
       enc: CiQANyKZ8HlMvUl9Xsi1KgY4fz+EpHxH64657NGY9jMqwImvsmISSQDUA4fNPrMvZj/Q0KnfQ7W2bKpbDhWDH8XZg7EPz1MQygRIBGRiSoZLn3i6y1Qgc4F11CCkn2+rC6i9xAXSCLDfvCzcLcZtwcw=
       resource_id: projects/bids-jupyterhub/locations/global/keyRings/sops/cryptoKeys/sops-key
-  lastmodified: "2026-12-16T21:41:46Z"
-  mac: ENC[AES256_GCM,data:0f1xNZiI3u8/2wr/dgxkLVdnXcKTf2GDS/3pfeMtgWRjnsi9CJborcpcqk2L5eVVSz1CWzdIEP5aNPfNoNkgVd0oX1kIVQT9FIhDgHyo6ASg4CSgwJqJ6XqHseWejtnHcOnlEMMqRbowcVEY4zHykd4cvx7L6uDBXFx3OOQ++rc=,iv:9CrUxb4Z015VCmgJMcXnC1Zk0yaNwCaf4vbU3Re6Zqc=,tag:lrIp3u/dGq+57Bo3WIY1Mw==,type:str]
+  lastmodified: "2026-12-18T19:08:55Z"
+  mac: ENC[AES256_GCM,data:lHbcmNrSeoFwy02LGrr5wlMy9DgWrIERCTA7Pm4jg+h0Thu2I18KfkjqnQHSwfBNc5zvkM8qZ1JLNCGeh8ikD3aa2W5KL1GQ1djIOxUrmDOoOvJhcG11040OX6F9KvFnUBvpb6ObEyAAJCxckfPAEV0/NxR/2ZkzPNsyrhx0skI=,iv:DOXVLF+/NZZXuiK+0hFUMf2EvKXdg7kzM+2YWAzwJOs=,tag:C51rwhhtSlXdh+SWjN2ugg==,type:str]
   unencrypted_suffix: _unencrypted
   version: 3.13.3

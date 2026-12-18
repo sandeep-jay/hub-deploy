@@ -42,7 +42,7 @@ spec:
           {{- end }}
           volumeMounts:
             - name: pvc
-              mountPath: /var/lib/postgres
+              mountPath: /var/lib/postgresql
           envFrom:
             - secretRef:
                 name: {{ include "pb.fullname" $ }}-postgres

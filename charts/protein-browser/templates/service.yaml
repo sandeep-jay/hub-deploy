@@ -6,15 +6,6 @@ metadata:
     app.kubernetes.io/component: protein-browser
     {{- include "pb.labels" . | nindent 4 }}
   annotations:
-    {{- if not (index .Values.service.annotations "prometheus.io/scrape") }}
-    prometheus.io/scrape: "true"
-    {{- end }}
-    {{- if not (index .Values.service.annotations "prometheus.io/path") }}
-    prometheus.io/path: /api/internal/metrics
-    {{- end }}
-    {{- if not (index .Values.service.annotations "prometheus.io/port") }}
-    prometheus.io/port: "5000"
-    {{- end }}
     {{- with .Values.service.annotations }}
     {{- . | toYaml | nindent 4 }}
     {{- end }}

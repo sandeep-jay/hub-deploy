@@ -22,7 +22,7 @@ spec:
   rules:
     - backendRefs:
         - name: {{ template "pb.fullname" . }}
-          port: 80
+          port: 5000
       {{- with .Values.httpRoute.timeouts }}
       timeouts:
         {{- . | toYaml | nindent 8 }}

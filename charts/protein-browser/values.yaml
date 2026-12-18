@@ -8,7 +8,9 @@ fullnameOverride: ""
 command:
 config:
   # this is passed through to config.yaml
-  key: value
+  database:
+    database: protein_browser
+    user: protein_browser
 httpRoute:
   enabled: true
   annotations: {}
@@ -45,8 +47,8 @@ readinessProbe:
 postgres:
   enabled: true
   image: postgres:18
-  user: postgres
-  db: protein-browser
+  user: protein_browser
+  db: protein_browser
   password:
   resources:
   pvc:
