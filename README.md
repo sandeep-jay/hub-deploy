@@ -7,15 +7,22 @@ such as Berkeley's AI Futures Lab.
 
 ## Structure
 
-This repo contains two charts:
+This repo contains three charts:
 
 1. `support` which contains per-cluster resources (Gateway, prometheus, grafana, cert-manager)
 1. `hub` which deploys JupyterHub itself
+1. `protein-browser` which deploys a protein browser
 
-For each _cluster_ `support` is deployed once.
-For each _hub_, `hub` is deployed once.
+For each _cluster_ `support` is deployed once, and other charts may be deployed more than once.
 
-Currently, we have one cluster (`demo`) and one hub (`demo`) on that cluster.
+Configurations are stored in `config/$chart/$name`.
+
+Each deployment has a `_deploy.yaml` which defines some context:
+
+1. the `cluster` to which to deploy, and
+1. the `namespace` to deploy, if different
+
+Currently, we have two clusters (`demo` and `biojupyter`) and three hubs (`demo`, `biojupyter-staging`, `biojupyter`).
 
 Cluster infrastructure (GKE, node pools, NFS disks, registry) is managed with OpenTofu under `tf/`.
 
@@ -55,7 +62,7 @@ Deployments also run automatically from GitHub Actions on every push to `main` (
 ## Secrets with SOPS
 
 Secrets are managed using [sops](https://getsops.io).
-Files containing sensitive information are named `$name.enc.$ext`, such as `hubs/demo/config.enc.yaml`,
+Files containing sensitive information are named `$name.enc.$ext`, such as `config/hub/demo/config.enc.yaml`,
 and are encoded with `sops`.
 The key is managed via Google Cloud KMS (see `.sops.yaml`), and authenticated with Application Default Credentials:
 
@@ -70,7 +77,7 @@ You need `roles/cloudkms.cryptoKeyDecrypter` (or `cryptoKeyEncrypterDecrypter` t
 To edit a sops-encrypted file, run:
 
 ```bash
-sops edit hubs/demo/config.enc.yaml
+sops edit config/hub/demo/config.enc.yaml
 ```
 
 and you will get an editor with the decrypted contents of the file.
