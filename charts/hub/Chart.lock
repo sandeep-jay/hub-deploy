@@ -1,12 +1,12 @@
 dependencies:
 - name: jupyterhub
   repository: https://jupyterhub.github.io/helm-chart
-  version: 5.0.0-0.dev.git.7600.hb57396c1
+  version: 5.0.0-beta.2
 - name: jupyterhub-home-nfs
   repository: oci://ghcr.io/2i2c-org/jupyterhub-home-nfs
   version: 1.2.0
 - name: dask-gateway
   repository: https://helm.dask.org
   version: 2026.3.0
-digest: sha256:3d7b4b136336dd89a63281cfea4131c527febeac9b8855ca137e82382226c1a6
-generated: "2026-11-09T10:25:10.305081-08:00"
+digest: sha256:474cd67c6e66d9e912b6104b17ca48f7cc09102c15c7ac172c98c650064f1b8b
+generated: "2026-12-18T14:00:14.634523-08:00"

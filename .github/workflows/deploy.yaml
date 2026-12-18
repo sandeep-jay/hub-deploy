@@ -8,31 +8,69 @@ permissions:
   id-token: write
 concurrency: deploy
 jobs:
-  deploy-staging:
+  deploy-support-biojupyter:
     uses: ./.github/workflows/_deploy_one.yaml
     with:
-      cluster_name: biojupyter
-      hub_name: biojupyter-staging
+      name: biojupyter
+      chart: support
       project_id: bids-biojupyter
       workload_identity_provider: projects/520338918604/locations/global/workloadIdentityPools/github/providers/github-actions
-  deploy-prod:
-    name: deploy ${{ matrix.cluster_name }} - ${{ matrix.hub_name }}
+  deploy-hub-staging:
     needs:
-      - deploy-staging
-    strategy:
-      matrix:
-        include:
-          - cluster_name: demo
-            hub_name: demo
-            project_id: bids-jupyterhub
-            workload_identity_provider: projects/579170579029/locations/global/workloadIdentityPools/github/providers/github-actions
-          - cluster_name: biojupyter
-            hub_name: biojupyter
-            project_id: bids-biojupyter
-            workload_identity_provider: projects/520338918604/locations/global/workloadIdentityPools/github/providers/github-actions
+      - deploy-support-biojupyter
     uses: ./.github/workflows/_deploy_one.yaml
     with:
-      cluster_name: ${{ matrix.cluster_name }}
-      hub_name: ${{ matrix.hub_name }}
-      project_id: ${{ matrix.project_id }}
-      workload_identity_provider: ${{ matrix.workload_identity_provider }}
+      name: biojupyter-staging
+      chart: hub
+      project_id: bids-biojupyter
+      workload_identity_provider: projects/520338918604/locations/global/workloadIdentityPools/github/providers/github-actions
+  deploy-support-demo:
+    uses: ./.github/workflows/_deploy_one.yaml
+    needs:
+      - deploy-hub-staging
+    with:
+      name: demo
+      chart: support
+      project_id: bids-jupyterhub
+      workload_identity_provider: projects/579170579029/locations/global/workloadIdentityPools/github/providers/github-actions
+  deploy-hub-demo:
+    name: deploy hub on demo
+    needs:
+      - deploy-hub-staging
+      - deploy-support-demo
+    uses: ./.github/workflows/_deploy_one.yaml
+    with:
+      name: demo
+      chart: hub
+      project_id: bids-jupyterhub
+      workload_identity_provider: projects/579170579029/locations/global/workloadIdentityPools/github/providers/github-actions
+  deploy-protein-browser-staging:
+    name: deploy protein browser staging
+    needs:
+      - deploy-support-biojupyter
+    uses: ./.github/workflows/_deploy_one.yaml
+    with:
+      name: pb-staging
+      chart: protein-browser
+      project_id: bids-biojupyter
+      workload_identity_provider: projects/520338918604/locations/global/workloadIdentityPools/github/providers/github-actions
+  deploy-hub-biojupyter:
+    name: deploy hub on biojupyter
+    needs:
+      - deploy-hub-staging
+    uses: ./.github/workflows/_deploy_one.yaml
+    with:
+      name: biojupyter
+      chart: hub
+      project_id: bids-biojupyter
+      workload_identity_provider: projects/520338918604/locations/global/workloadIdentityPools/github/providers/github-actions
+  deploy-protein-browser-biojupyter:
+    name: deploy protein browser on biojupyter
+    needs:
+      - deploy-protein-browser-staging
+    uses: ./.github/workflows/_deploy_one.yaml
+    with:
+      name: pb-cxt
+      chart: protein-browser
+      project_id: bids-biojupyter
+      workload_identity_provider: projects/520338918604/locations/global/workloadIdentityPools/github/providers/github-actions
