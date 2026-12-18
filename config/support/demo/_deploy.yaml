@@ -1,2 +1,3 @@
 cluster: demo
 namespace: support
+release_name: support

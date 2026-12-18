@@ -1,2 +1,3 @@
 cluster: biojupyter
 namespace: support
+release_name: support
