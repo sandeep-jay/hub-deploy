@@ -1,0 +1,6 @@
+httpRoute:
+  hostnames:
+    - protein-browser.biojupyter.minrk.net
+config:
+  database:
+    host: pb-cxt-protein-browser-postgres

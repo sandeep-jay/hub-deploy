@@ -1,0 +1,6 @@
+httpRoute:
+  hostnames:
+    - protein-browser.staging.biojupyter.minrk.net
+config:
+  database:
+    host: pb-staging-protein-browser-postgres

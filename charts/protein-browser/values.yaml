@@ -1,0 +1,61 @@
+# Kubernetes stuff
+# -- override the name of the deployment
+# @default -- "protein-browser"
+nameOverride: ""
+# -- override the full name of the deployment
+# @default -- "$Name-protein-browser"
+fullnameOverride: ""
+command:
+config:
+  # this is passed through to config.yaml
+  database:
+    database: protein_browser
+    user: protein_browser
+httpRoute:
+  enabled: true
+  annotations: {}
+  hostnames: []
+  parentRefs:
+    - kind: Gateway
+      name: default
+      namespace: support
+  # default rule, needs
+  timeouts:
+    # default: no timeout, required for streaming requests
+    request: 0s
+  extraRules: []
+image: ghcr.io/bids-biojupyter/protein-browser:sha-dd0d7f2
+imagePullPolicy:
+nodeSelector: {}
+resources: {}
+service:
+  type: ClusterIP
+  annotations: {}
+  ipFamilyPolicy: PreferDualStack
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 300
+  periodSeconds: 10
+  failureThreshold: 30
+  timeoutSeconds: 3
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 0
+  periodSeconds: 2
+  failureThreshold: 1000
+  timeoutSeconds: 1
+postgres:
+  enabled: true
+  image: postgres:18
+  user: protein_browser
+  db: protein_browser
+  password:
+  resources:
+  pvc:
+    spec:
+      storageClassName: auto-balanced
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 4Gi

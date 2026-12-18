@@ -1,0 +1,16 @@
+{{- if .Values.postgres.enabled }}
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: {{ template "pb.fullname" . }}-postgres
+  labels:
+    {{- include "pb.labels" . | nindent 4 }}
+  {{- with .Values.postgres.pvc.annotations }}
+  annotations:
+    {{- . | toYaml | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.postgres.pvc.spec }}
+  {{- . | toYaml | nindent 2 }}
+  {{- end }}
+{{- end }}

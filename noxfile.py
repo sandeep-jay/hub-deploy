@@ -6,12 +6,21 @@ import nox
 import yaml
 
 cluster_name = os.environ["CLUSTER_NAME"]
-hub_name = os.environ["HUB_NAME"]
+hub_name = os.environ.get("HUB_NAME")
+pb_name = os.environ.get("PROTEIN_BROWSER_NAME")
+namespace = os.environ.get("NAMESPACE")
+
+if namespace is None:
+    if hub_name and pb_name:
+        raise ValueError("ambiguous HUB_NAME and PROTEIN_BROWSER_NAME, set NAMESPACE")
+    namespace = hub_name or pb_name
+
 
 ROOT = Path(__file__).parent.resolve()
 CHARTS = ROOT / "charts"
 SUPPORT_CHART = CHARTS / "support"
 HUB_CHART = CHARTS / "hub"
+PROTEIN_BROWSER_CHART = CHARTS / "protein-browser"
 
 
 def tf_cluster_dir(cluster_name):
@@ -24,6 +33,10 @@ def cluster_dir(cluster_name):
 
 def hub_dir(hub_name):
     return ROOT / "hubs" / hub_name
+
+
+def pb_dir(pb_name):
+    return ROOT / "protein-browsers" / pb_name
 
 
 def set_kubeconfig(session, cluster_name: str) -> None:
@@ -95,7 +108,12 @@ def decrypt_file(session, src: Path):
 @nox.session(python=False)
 def decrypt(session):
     cluster_path = cluster_dir(cluster_name)
-    for parent_dir in (cluster_path, hub_dir(hub_name), hub_dir("_common")):
+    parents = [cluster_path]
+    if hub_name:
+        parents.extend([hub_dir(hub_name), hub_dir("_common")])
+    if pb_name:
+        parents.extend([pb_dir(pb_name), pb_dir("_common")])
+    for parent_dir in parents:
         for src in parent_dir.rglob("*.enc.*"):
             decrypt_file(session, src)
 
@@ -165,9 +183,33 @@ def helm_hub(session):
         "upgrade",
         "--install",
         "--namespace",
-        hub_name,
+        namespace,
         hub_name,
         HUB_CHART,
+        *values_args,
+        external=True,
+    )
+
+
+@nox.session
+def helm_protein_browser(session):
+    decrypt(session)
+    common_path = pb_dir("_common")
+    pb_path = pb_dir(pb_name)
+    assert common_path.exists()
+    assert pb_path.exists()
+    set_kubeconfig(session, cluster_name)
+    session.run("helm", "dependency", "update", PROTEIN_BROWSER_CHART, external=True)
+    values_args = get_values_args(common_path, pb_path)
+
+    session.run(
+        "helm",
+        "upgrade",
+        "--install",
+        "--namespace",
+        namespace,
+        pb_name,
+        PROTEIN_BROWSER_CHART,
         *values_args,
         external=True,
     )

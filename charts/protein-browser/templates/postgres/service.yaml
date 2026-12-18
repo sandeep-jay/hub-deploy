@@ -1,0 +1,25 @@
+{{- if .Values.postgres.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  {{- if .Values.postgres.serviceName }}
+  name: {{ .Values.postgres.serviceName }}
+  {{- else }}
+  name: {{ include "pb.fullname" . }}-postgres
+  {{- end }}
+  labels:
+    {{- include "pb.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations:
+    {{- . | toYaml | nindent 4 }}
+  {{- end }}
+spec:
+  selector:
+    app.kubernetes.io/component: postgres
+    {{- include "pb.matchLabels" . | nindent 4 }}
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+  type: ClusterIP
+{{- end }}

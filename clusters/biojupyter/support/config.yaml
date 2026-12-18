@@ -6,6 +6,8 @@ gateway:
     - biojupyter-staging.bids.berkeley.edu
     - biojupyter-prometheus.bids.berkeley.edu
     - biojupyter-grafana.bids.berkeley.edu
+    - protein-browser.staging.biojupyter.minrk.net
+    - protein-browser.biojupyter.minrk.net
   config:
     provider:
       kubernetes:
