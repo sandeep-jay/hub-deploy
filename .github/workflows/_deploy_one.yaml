@@ -2,10 +2,10 @@ name: deploy one hub
 on:
   workflow_call:
     inputs:
-      cluster_name:
+      name:
         type: string
         required: true
-      hub_name:
+      chart:
         type: string
         required: true
       project_id:
@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     environment: deploy
     env:
-      CLUSTER_NAME: ${{ inputs.cluster_name }}
-      HUB_NAME: ${{ inputs.hub_name }}
+      NAME: ${{ inputs.name }}
+      CHART: ${{ inputs.chart }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,9 +46,6 @@ jobs:
       - name: test decrypt
         run: |
           nox -s decrypt
-      - name: update support
+      - name: deploy with helm
         run: |
-          nox -s helm_support
-      - name: upgrade hub
-        run: |
-          nox -s helm_hub
+          nox -s helm_deploy
