@@ -24,6 +24,7 @@ def cluster_dir(cluster_name):
 @dataclass
 class Config:
     name: str | None = None
+    release_name: str | None = None
     chart: str | None = None
     cluster: str | None = None
     namespace: str | None = None
@@ -65,12 +66,14 @@ class Config:
             "chart": os.environ.get("CHART", "hub"),
             "cluster": os.environ.get("CLUSTER_NAME"),
         }
+        config["release_name"] = config["name"]
         if config["name"] and config["chart"]:
             _deploy_yaml = CONFIG / config["chart"] / config["name"] / "_deploy.yaml"
             if _deploy_yaml.exists():
                 with _deploy_yaml.open() as f:
                     config.update(yaml.safe_load(f))
         config.setdefault("namespace", config["name"])
+        config.setdefault("release_name", config["name"])
         return cls(**config)
 
 
@@ -231,7 +234,7 @@ def helm_deploy(session):
         "--install",
         "--namespace",
         cfg.namespace,
-        cfg.name,
+        cfg.release_name,
         cfg.chart_dir,
         *values_args,
         external=True,
