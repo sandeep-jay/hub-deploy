@@ -115,3 +115,21 @@ resource "google_container_node_pool" "user-2610" {
     ]
   }
 }
+
+data "google_project" "current" {}
+
+locals {
+  wi_prefix = "principal://iam.googleapis.com/projects/${data.google_project.current.number}/locations/global/workloadIdentityPools/${data.google_client_config.provider.project}.svc.id.goog/subject"
+
+  bucket_readers = {
+    biojupyter         = "${local.wi_prefix}/ns/biojupyter/sa/biojupyter-hub-user"
+    biojupyter-staging = "${local.wi_prefix}/ns/biojupyter-staging/sa/biojupyter-staging-hub-user"
+  }
+}
+
+resource "google_storage_bucket_iam_member" "bucket_read" {
+  for_each = local.bucket_readers
+  bucket   = "biojupyter-cxt-database"
+  role     = "roles/storage.objectViewer"
+  member   = each.value
+}
