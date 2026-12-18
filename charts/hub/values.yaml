@@ -88,14 +88,13 @@ jupyterhub:
       enabled: true
   hub:
     nodeSelector: *persistentNodeSelector
-    annotations:
-      prometheus.io/scrape: "true"
-      prometheus.io/path: /hub/metrics
+    metrics:
+      service:
+        enabled: true
     config:
       Authenticator:
         enable_auth_state: true
       JupyterHub:
-        authenticate_prometheus: false
         template_paths:
           - /opt/extra_templates
       CILogonOAuthenticator:

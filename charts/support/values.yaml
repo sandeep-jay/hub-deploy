@@ -50,7 +50,7 @@ prometheus:
   server:
     nodeSelector: *persistentNodeSelector
     podLabels:
-      hub.jupyter.org/network-access-hub: "true"
+      hub.jupyter.org/network-access-metrics: "true"
     route:
       main:
         enabled: true
